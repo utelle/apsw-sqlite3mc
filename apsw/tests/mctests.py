@@ -202,7 +202,7 @@ class MultipleCiphers(unittest.TestCase):
         # Exceptions
         reset()
         self.assertRaisesRegex(
-            apsw.SQLError, ".*Cipher 'hello world' unknown..*", apply_encryption, self.db, cipher="hello world", key=3
+            apsw.SQLError, ".*invalid value 'hello world' for parameter 'cipher'.*", apply_encryption, self.db, cipher="hello world", key=3
         )
         self.assertRaisesRegex(apsw.SQLError, ".*Malformed hex string.*", apply_encryption, self.db, hexkey="not hex")
 
